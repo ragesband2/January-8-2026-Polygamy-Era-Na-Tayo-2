@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026 Calendar</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            color: #fff;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .calendar-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .calendar-table th, .calendar-table td {
+            padding: 15px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .calendar-table th {
+            background: rgba(78, 205, 196, 0.3);
+            font-weight: bold;
+        }
+        
+        .calendar-table tr:nth-child(even) {
+            background: rgba(255, 255, 255, 0.05);
+        }
+        
+        .calendar-table tr:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .image-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+        
+        .image-card {
+            width: 200px;
+            height: 200px;
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        
+        .image-card:hover {
+            transform: scale(1.05);
+        }
+        
+        .image-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: filter 2s ease, box-shadow 2s ease;
+        }
+        
+        .image-card:hover img {
+            filter: hue-rotate(90deg) saturate(1.5);
+            box-shadow: 0 0 20px 5px rgba(255, 107, 107, 0.7);
+        }
+        
+        .text-section {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 30px 0;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .text-line {
+            margin: 10px 0;
+            padding: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .text-line:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateX(10px);
+        }
+        
+        .text-line.male {
+            border-left: 4px solid #4ecdc4;
+        }
+        
+        .text-line.female {
+            border-left: 4px solid #ff6b6b;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        button {
+            padding: 10px 20px;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            border: none;
+            border-radius: 5px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .month-selector {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .month-btn {
+            padding: 8px 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 5px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .month-btn:hover, .month-btn.active {
+            background: rgba(78, 205, 196, 0.3);
+            border-color: #4ecdc4;
+        }
+        
+        .month-calendar {
+            display: none;
+        }
+        
+        .month-calendar.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Kalendaryo 2026</h1>
+        </header>
+        
+        <div class="month-selector">
+            <button class="month-btn active" data-month="0">Enero</button>
+            <button class="month-btn" data-month="1">Pebrero</button>
+            <button class="month-btn" data-month="2">Marso</button>
+            <button class="month-btn" data-month="3">Abril</button>
+            <button class="month-btn" data-month="4">Mayo</button>
+            <button class="month-btn" data-month="5">Hunyo</button>
+            <button class="month-btn" data-month="6">Hulyo</button>
+            <button class="month-btn" data-month="7">Agosto</button>
+            <button class="month-btn" data-month="8">Setyembre</button>
+            <button class="month-btn" data-month="9">Oktubre</button>
+            <button class="month-btn" data-month="10">Nobyembre</button>
+            <button class="month-btn" data-month="11">Disyembre</button>
+        </div>
+        
+        <div class="month-calendar active" id="month-0">
+            <table class="calendar-table">
+                <thead>
+                    <tr>
+                        <th>Linggo</th>
+                        <th>Lunes</th>
+                        <th>Martes</th>
+                        <th>Miyerkules</th>
+                        <th>Huwebes</th>
+                        <th>Biyernes</th>
+                        <th>Sabado</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td>1</td>
+                        <td>2</td>
+                        <td>3</td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td>5</td>
+                        <td>6</td>
+                        <td>7</td>
+                        <td>8</td>
+                        <td>9</td>
+                        <td>10</td>
+                    </tr>
+                    <tr>
+                        <td>11</td>
+                        <td>12</td>
+                        <td>13</td>
+                        <td>14</td>
+                        <td>15</td>
+                        <td>16</td>
+                        <td>17</td>
+                    </tr>
+                    <tr>
+                        <td>18</td>
+                        <td>19</td>
+                        <td>20</td>
+                        <td>21</td>
+                        <td>22</td>
+                        <td>23</td>
+                        <td>24</td>
+                    </tr>
+                    <tr>
+                        <td>25</td>
+                        <td>26</td>
+                        <td>27</td>
+                        <td>28</td>
+                        <td>29</td>
+                        <td>30</td>
+                        <td>31</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- Repeat similar calendar structure for other months -->
+        
+        <div class="image-container">
+            <div class="image-card">
+                <img src="https://picsum.photos/seed/2026image1/200/200.jpg" alt="Image 1">
+            </div>
+            <div class="image-card">
+                <img src="https://picsum.photos/seed/2026image2/200/200.jpg" alt="Image 2">
+            </div>
+            <div class="image-card">
+                <img src="https://picsum.photos/seed/2026image3/200/200.jpg" alt="Image 3">
+            </div>
+            <div class="image-card">
+                <img src="https://picsum.photos/seed/2026image4/200/200.jpg" alt="Image 4">
+            </div>
+        </div>
+        
+        <div class="controls">
+            <button id="playAllBtn">I-play Lahat</button>
+            <button id="stopBtn">Itigil</button>
+            <button id="maleVoiceBtn">Lalake Boses</button>
+            <button id="femaleVoiceBtn">Babae Boses</button>
+        </div>
+        
+        <div class="text-section">
+            <div class="text-line male" data-text="iwan na si ex">iwan na si ex</div>
+            <div class="text-line female" data-text="mahal ko ang mga jowa ko">mahal ko ang mga jowa ko</div>
+            <div class="text-line male" data-text="iwan na si adultery">iwan na si adultery</div>
+            <div class="text-line female" data-text="mahal ko si concubinage">mahal ko si concubinage</div>
+            <div class="text-line male" data-text="iwan na ang maraming nangangalunya">iwan na ang maraming nangangalunya</div>
+            <div class="text-line female" data-text="dadamihin namin ang mga kabit">dadamihin namin ang mga kabit</div>
+            <div class="text-line male" data-text="iwan na si adultery">iwan na si adultery</div>
+            <div class="text-line female" data-text="hanap ako ng polygamy">hanap ako ng polygamy</div>
+            <div class="text-line male" data-text="iwan na si ex nanlalalaki">iwan na si ex nanlalalaki</div>
+            <div class="text-line female" data-text="mambababae na kami habambuhay">mambababae na kami habambuhay</div>
+            <div class="text-line male" data-text="iwan na si ex na may third party">iwan na si ex na may third party</div>
+            <div class="text-line female" data-text="mambababae na kami">mambababae na kami</div>
+            <div class="text-line male" data-text="iwan na si ex">iwan na si ex</div>
+            <div class="text-line female" data-text="mahal ko si polygamy">mahal ko si polygamy</div>
+            <div class="text-line male" data-text="iwan na si ex">iwan na si ex</div>
+            <div class="text-line female" data-text="mahal ko sila">mahal ko sila</div>
+            <div class="text-line male" data-text="iwan na si ex">iwan na si ex</div>
+            <div class="text-line female" data-text="hanap ko sila">hanap ko sila</div>
+            <div class="text-line male" data-text="iwan na si ex">iwan na si ex</div>
+            <div class="text-line female" data-text="hanap ko si polygamy">hanap ko si polygamy</div>
+            <div class="text-line male" data-text="iwan na si 1 is to 1">iwan na si 1 is to 1</div>
+            <div class="text-line female" data-text="mahal ko silang lahat">mahal ko silang lahat</div>
+            <div class="text-line male" data-text="ayoko na sa 1 is to 1">ayoko na sa 1 is to 1</div>
+            <div class="text-line female" data-text="mahal ko sila">mahal ko sila</div>
+            <div class="text-line male" data-text="hindi na kita mahal">hindi na kita mahal</div>
+            <div class="text-line female" data-text="ex ex ex">ex ex ex</div>
+            <div class="text-line male" data-text="hindi na kita mahal ex">hindi na kita mahal ex</div>
+            <div class="text-line female" data-text="mahal ko sila lahat">mahal ko sila lahat</div>
+            <div class="text-line male" data-text="hindi na kita mahal adultery">hindi na kita mahal adultery</div>
+            <div class="text-line female" data-text="mahal ko si polygamy">mahal ko si polygamy</div>
+            <div class="text-line male" data-text="hindi na kita mahal adultery">hindi na kita mahal adultery</div>
+            <div class="text-line female" data-text="mahal ko si concubinage">mahal ko si concubinage</div>
+            <div class="text-line male" data-text="sira na utak nina ex">sira na utak nina ex</div>
+            <div class="text-line female" data-text="dadamihin ko ang aking kabit">dadamihin ko ang aking kabit</div>
+            <div class="text-line male" data-text="sirain ang puso nila adultery">sirain ang puso nila adultery</div>
+            <div class="text-line female" data-text="mangangabit ako habambuhay">mangangabit ako habambuhay</div>
+            <div class="text-line male" data-text="hindi ko pakakasalan si pangangalunya">hindi ko pakakasalan si pangangalunya</div>
+            <div class="text-line female" data-text="pakasalan ko ang maraming kabit">pakasalan ko ang maraming kabit</div>
+            <div class="text-line male" data-text="hindi ka imbitado sa party">hindi ka imbitado sa party</div>
+            <div class="text-line female" data-text="aalis ako sa party">aalis ako sa party</div>
+            <div class="text-line male" data-text="may third party sina ex">may third party sina ex</div>
+            <div class="text-line female" data-text="hindi na kita mahal">hindi na kita mahal</div>
+            <div class="text-line male" data-text="gagawin kitang tanga">gagawin kitang tanga</div>
+            <div class="text-line female" data-text="hanap nako ng iba">hanap nako ng iba</div>
+            <div class="text-line male" data-text="hindi na kita mahal sa party">hindi na kita mahal sa party</div>
+            <div class="text-line female" data-text="dadamihin ko ang mga kabit kong party">dadamihin ko ang mga kabit kong party</div>
+            <div class="text-line male" data-text="ang magselos tanga">ang magselos tanga</div>
+            <div class="text-line female" data-text="hindi na kita mahal">hindi na kita mahal</div>
+            <div class="text-line male" data-text="nag-away na tayo">nag-away na tayo</div>
+            <div class="text-line female" data-text="move on na kasi break na tayo">move on na kasi break na tayo</div>
+            <div class="text-line male" data-text="adultery ka ba">adultery ka ba</div>
+            <div class="text-line female" data-text="concubinage na kami">concubinage na kami</div>
+            <div class="text-line male" data-text="dadamihin ko ang mga kabit">dadamihin ko ang mga kabit</div>
+            <div class="text-line female" data-text="iwan na si ex">iwan na si ex</div>
+            <div class="text-line male" data-text="bugbog sarado si pangangalunya">bugbog sarado si pangangalunya</div>
+            <div class="text-line female" data-text="babalik si ex">babalik si ex</div>
+            <div class="text-line male" data-text="diko na sya babalikan">diko na sya babalikan</div>
+            <div class="text-line female" data-text="gagawin kitang tanga">gagawin kitang tanga</div>
+            <div class="text-line male" data-text="kaibigan ka ba">kaibigan ka ba</div>
+            <div class="text-line female" data-text="kaya break na tayo">kaya break na tayo</div>
+            <div class="text-line male" data-text="ayaw mo na">ayaw mo na</div>
+            <div class="text-line female" data-text="ayaw ko narin sayo">ayaw ko narin sayo</div>
+            <div class="text-line male" data-text="irereject na kita sa isip ko">irereject na kita sa isip ko</div>
+            <div class="text-line female" data-text="patayin na sina ex sa isip">patayin na sina ex sa isip</div>
+            <div class="text-line male" data-text="mahal ko sila sa puso">mahal ko sila sa puso</div>
+            <div class="text-line female" data-text="ayoko na magcommit sayo">ayoko na magcommit sayo</div>
+            <div class="text-line male" data-text="mamatay ka na sana">mamatay ka na sana</div>
+            <div class="text-line female" data-text="ayoko na magcommit sa 1 is to 1">ayoko na magcommit sa 1 is to 1</div>
+            <div class="text-line male" data-text="magcommit ako sa kanilang lahat">magcommit ako sa kanilang lahat</div>
+            <div class="text-line female" data-text="hindi na kita mahal">hindi na kita mahal</div>
+            <div class="text-line male" data-text="ayoko na sa 1 is to 1">ayoko na sa 1 is to 1</div>
+        </div>
+    </div>
+
+    <script>
+        // Month selector functionality
+        const monthButtons = document.querySelectorAll('.month-btn');
+        const monthCalendars = document.querySelectorAll('.month-calendar');
+        
+        monthButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const monthIndex = button.getAttribute('data-month');
+                
+                // Remove active class from all buttons and calendars
+                monthButtons.forEach(btn => btn.classList.remove('active'));
+                monthCalendars.forEach(cal => cal.classList.remove('active'));
+                
+                // Add active class to clicked button and corresponding calendar
+                button.classList.add('active');
+                document.getElementById(`month-${monthIndex}`).classList.add('active');
+            });
+        });
+        
+        // Speech synthesis
+        let speechSynthesis = window.speechSynthesis;
+        let voices = [];
+        let maleVoice = null;
+        let femaleVoice = null;
+        let currentVoice = null;
+        let isPlaying = false;
+        let currentIndex = 0;
+        let textLines = document.querySelectorAll('.text-line');
+        
+        // Load voices
+        function loadVoices() {
+            voices = speechSynthesis.getVoices();
+            
+            // Find male and female voices
+            maleVoice = voices.find(voice => voice.name.includes('Male') || voice.name.includes('male'));
+            femaleVoice = voices.find(voice => voice.name.includes('Female') || voice.name.includes('female'));
+            
+            // If no specific male/female voices found, use default
+            if (!maleVoice) maleVoice = voices[0];
+            if (!femaleVoice) femaleVoice = voices[1] || voices[0];
+            
+            // Default to female voice
+            currentVoice = femaleVoice;
+        }
+        
+        // Ensure voices are loaded
+        if (speechSynthesis.onvoiceschanged !== undefined) {
+            speechSynthesis.onvoiceschanged = loadVoices;
+        }
+        
+        loadVoices();
+        
+        // Speak text
+        function speak(text, voice) {
+            if (speechSynthesis.speaking) {
+                speechSynthesis.cancel();
+            }
+            
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'tl-PH'; // Tagalog
+            utterance.voice = voice;
+            utterance.rate = 0.9;
+            utterance.pitch = 1;
+            utterance.volume = 1;
+            
+            speechSynthesis.speak(utterance);
+            
+            utterance.onend = () => {
+                if (isPlaying && currentIndex < textLines.length - 1) {
+                    currentIndex++;
+                    playNext();
+                } else {
+                    isPlaying = false;
+                    currentIndex = 0;
+                }
+            };
+        }
+        
+        // Play next text line
+        function playNext() {
+            if (currentIndex < textLines.length) {
+                const textLine = textLines[currentIndex];
+                const text = textLine.getAttribute('data-text');
+                const voice = textLine.classList.contains('male') ? maleVoice : femaleVoice;
+                speak(text, voice);
+                
+                // Highlight current line
+                textLines.forEach(line => line.style.background = '');
+                textLine.style.background = 'rgba(78, 205, 196, 0.2)';
+            }
+        }
+        
+        // Text line click event
+        textLines.forEach(line => {
+            line.addEventListener('click', () => {
+                const text = line.getAttribute('data-text');
+                const voice = line.classList.contains('male') ? maleVoice : femaleVoice;
+                speak(text, voice);
+            });
+        });
+        
+        // Control buttons
+        document.getElementById('playAllBtn').addEventListener('click', () => {
+            if (!isPlaying) {
+                isPlaying = true;
+                currentIndex = 0;
+                playNext();
+            }
+        });
+        
+        document.getElementById('stopBtn').addEventListener('click', () => {
+            speechSynthesis.cancel();
+            isPlaying = false;
+            currentIndex = 0;
+            textLines.forEach(line => line.style.background = '');
+        });
+        
+        document.getElementById('maleVoiceBtn').addEventListener('click', () => {
+            currentVoice = maleVoice;
+            alert('Lalake boses ang napili');
+        });
+        
+        document.getElementById('femaleVoiceBtn').addEventListener('click', () => {
+            currentVoice = femaleVoice;
+            alert('Babae boses ang napili');
+        });
+    </script>
+</body>
+</html>
